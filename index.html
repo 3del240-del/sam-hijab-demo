@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>سام حجاب · SAM HIJAB</title>
+<meta name="description" content="سام حجاب — صفحة تجريبية لمتجر عبايات وفساتين وأطقم محتشمة.">
+<meta name="theme-color" content="#4A2350">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='16'%20fill='%234A2350'/%3E%3Ctext%20x='32'%20y='43'%20font-size='26'%20text-anchor='middle'%20fill='%23F6EDF6'%20font-family='sans-serif'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@400;600;700&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7FA;
+    --paper:#FFFFFF;
+    --ink:#2B2330;
+    --muted:#7C6E80;
+    --plum:#4A2350;
+    --plum-deep:#38183D;
+    --lilac:#C9A7D8;
+    --rose:#D98BA6;
+    --line:#EEE3EE;
+    --shadow:0 16px 34px -26px rgba(43,35,48,.6);
+    --display:'El Messiri','Noto Kufi Arabic',Georgia,serif;
+    --body:'Tajawal','Noto Sans Arabic',system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.75;-webkit-font-smoothing:antialiased}
+  body.locked{overflow:hidden}
+  h1,h2,h3,p{margin:0}
+  a{color:inherit;text-decoration:none}
+  button{font-family:var(--body);cursor:pointer;border:0;background:none;color:inherit}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+  [hidden]{display:none !important}
+
+  /* demo bar */
+  .demo-bar{background:var(--plum);color:#F6EDF6;font-size:12px;font-weight:700;text-align:center;padding:9px 16px;line-height:1.6}
+
+  /* header */
+  header.top{position:sticky;top:0;z-index:40;background:rgba(251,247,250,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .top-in{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 18px;max-width:1180px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{width:42px;height:42px;border-radius:13px;background:var(--plum);color:#F6EDF6;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:15px;letter-spacing:.04em}
+  .brand-name{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.25}
+  .brand-sub{display:block;font-size:9.5px;letter-spacing:.26em;color:var(--muted);margin-top:1px}
+  .nav{display:none;gap:24px;font-size:14.5px;color:#4d4252}
+  .nav a:hover{color:var(--plum)}
+  .cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:9px 14px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow)}
+  .cart-btn:hover{border-color:var(--lilac)}
+  .cart-count{min-width:20px;height:20px;border-radius:999px;background:var(--plum);color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center;padding:0 5px}
+  @media(min-width:900px){.nav{display:flex}}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:999px;font-size:14.5px;font-weight:700;transition:transform .15s ease,background .2s ease,border-color .2s}
+  .btn.solid{background:var(--plum);color:#FBF3FB}
+  .btn.solid:hover{background:var(--plum-deep);transform:translateY(-1px)}
+  .btn.line{border:1px solid #DCC9DF;color:var(--plum)}
+  .btn.line:hover{border-color:var(--plum)}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:30px 0 26px}
+  .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(65% 55% at 88% -5%,rgba(201,167,216,.35),transparent 62%),radial-gradient(55% 50% at 4% 25%,rgba(217,139,166,.16),transparent 65%)}
+  .hero-in{position:relative;display:grid;gap:22px}
+  .kicker{font-size:11.5px;letter-spacing:.18em;color:var(--plum);font-weight:800}
+  .hero h1{font-family:var(--display);font-weight:700;font-size:39px;line-height:1.3;margin:8px 0 10px}
+  .hero h1 em{font-style:normal;color:var(--plum);text-decoration:underline;text-decoration-color:rgba(201,167,216,.55);text-decoration-thickness:.34em;text-underline-offset:-.06em;text-decoration-skip-ink:none}
+  .hero p.lead{color:#544a58;font-size:15.5px;max-width:40ch;font-weight:300}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .mini-facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+  .mini{font-size:12px;color:#544a58;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px}
+  .mini b{color:var(--plum);font-weight:800}
+  .hero-art{position:relative;overflow:hidden;border-radius:22px;aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(155deg,#5C2E63,#3E1C43 60%,#2E1432);box-shadow:var(--shadow)}
+  .hero-pat{position:absolute;inset:0;width:100%;height:100%;opacity:.85}
+  .hero-art::after{content:"";position:absolute;inset:14px;border:1px solid rgba(246,237,246,.22);border-radius:14px;pointer-events:none}
+  .hero-mono{position:relative;z-index:2;text-align:center;color:#F6EDF6;padding:0 12px}
+  .mono{display:block;font-family:var(--display);font-weight:700;font-size:46px;line-height:1.2}
+  .mono-en{display:block;font-size:10.5px;letter-spacing:.34em;opacity:.82;margin-top:8px}
+  .hero-tag{position:absolute;inset-inline-start:16px;bottom:16px;z-index:2;background:rgba(251,247,250,.95);border-radius:13px;padding:9px 13px;font-size:11.5px;line-height:1.55;box-shadow:var(--shadow)}
+  .hero-tag b{display:block;font-family:var(--display);font-size:14.5px;color:var(--plum)}
+  @media(min-width:900px){
+    .hero{padding:52px 0 44px}
+    .hero-in{grid-template-columns:1.02fr .98fr;align-items:center;gap:42px}
+    .hero h1{font-size:54px}
+    .hero p.lead{font-size:17px}
+    .hero-art{aspect-ratio:auto;min-height:430px}
+    .mono{font-size:64px}
+  }
+
+  /* sections */
+  .sec{padding:32px 0}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:16px}
+  .sec-head h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1.35}
+  .sec-head .count{font-size:12.5px;color:var(--muted)}
+  .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);color:#544a58;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;transition:.18s}
+  .chip:hover{border-color:var(--lilac)}
+  .chip.on{background:var(--plum);border-color:var(--plum);color:#FBF3FB}
+
+  /* grid */
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr);gap:18px}}
+  @media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr);gap:20px}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-align:start;transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#DFCBE3}
+  .art{position:relative;aspect-ratio:3/4;display:grid;place-items:center;overflow:hidden}
+  .art svg.sil{width:72%;height:72%}
+  .art .badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;background:rgba(255,255,255,.94);color:var(--plum);font-size:10px;font-weight:800;padding:4px 9px;border-radius:999px;letter-spacing:.03em}
+  .art .dots{position:absolute;bottom:9px;inset-inline-start:10px;z-index:2;display:flex;gap:4px}
+  .art .dots i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(255,255,255,.85);display:block}
+  .art .quick{position:absolute;inset-inline:10px;bottom:10px;z-index:3;opacity:0;transform:translateY(6px);background:rgba(43,35,48,.88);color:#fff;border-radius:10px;padding:9px;font-size:12px;font-weight:700;transition:.2s;text-align:center}
+  .card:hover .quick{opacity:1;transform:none}
+  .card-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:2px;flex:1}
+  .card-body .en{font-size:10px;letter-spacing:.14em;color:var(--plum);font-weight:800;text-transform:uppercase}
+  .card-body h3{font-size:14px;font-weight:700;line-height:1.45;margin-top:1px}
+  .card-body .fabric{font-size:11.5px;color:var(--muted);font-weight:300}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:7px}
+  .price{font-size:14.5px;font-weight:800;color:var(--plum)}
+  .price small{font-size:10.5px;font-weight:700;color:var(--muted);margin-inline-start:3px}
+  .sizes-mini{font-size:10.5px;color:var(--muted);letter-spacing:.06em}
+  @media(min-width:700px){.card-body{padding:14px 14px 16px}.card-body h3{font-size:15px}}
+
+  /* about */
+  .about{background:#F5EDF6;border-block:1px solid var(--line);margin-top:24px}
+  .about-in{display:grid;gap:20px;padding:38px 0}
+  .about h2{font-family:var(--display);font-weight:700;font-size:27px;margin-bottom:10px}
+  .about p{color:#4d4252;font-size:15px;max-width:56ch;font-weight:300}
+  .about p+p{margin-top:10px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px;text-align:center}
+  .stat b{display:block;font-family:var(--display);font-weight:700;font-size:22px;color:var(--plum)}
+  .stat span{font-size:11.5px;color:var(--muted)}
+  @media(min-width:900px){.about-in{grid-template-columns:1.15fr .85fr;gap:44px;align-items:center}.about h2{font-size:33px}}
+
+  /* sizes */
+  .table-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .size-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--paper)}
+  .size-table th,.size-table td{border:1px solid var(--line);padding:9px 10px;text-align:center}
+  .size-table th{background:#F5EDF6;font-size:12px;font-weight:800;color:#4d4252}
+  @media(max-width:420px){.size-table{font-size:11.5px}.size-table th,.size-table td{padding:7px 5px}.hero h1{font-size:32px}.sec-head h2{font-size:24px}}
+
+  footer{padding:28px 0 38px;text-align:center;font-size:12px;color:var(--muted)}
+  footer .demo{max-width:52ch;margin:0 auto;line-height:1.9}
+  footer .handle{display:inline-block;margin-top:10px;color:var(--plum);font-weight:800;letter-spacing:.04em}
+
+  /* product sheet */
+  .sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center}
+  .sheet.open{display:flex}
+  .sheet-card{background:var(--paper);width:100%;max-width:960px;border-radius:22px 22px 0 0;max-height:93vh;overflow:auto;position:relative;animation:sheetUp .26s ease;box-shadow:0 -20px 60px -30px rgba(43,35,48,.6)}
+  @keyframes sheetUp{from{transform:translateY(24px);opacity:.5}to{transform:none;opacity:1}}
+  .x-btn{position:absolute;top:12px;inset-inline-end:12px;z-index:5;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.95);border:1px solid var(--line);display:grid;place-items:center;font-size:17px;color:#4d4252}
+  .x-btn:hover{background:#fff}
+  .pd{display:grid}
+  .pd .art{aspect-ratio:4/5}
+  .pd-info{padding:18px 18px 24px}
+  .pd-info .en{font-size:10.5px;letter-spacing:.16em;color:var(--plum);font-weight:800;text-transform:uppercase}
+  .pd-info h2{font-family:var(--display);font-weight:700;font-size:26px;line-height:1.3;margin:5px 0 3px}
+  .pd-info .fabric{font-size:12.5px;color:var(--muted);font-weight:300}
+  .pd-price{font-size:22px;font-weight:800;color:var(--plum);margin:12px 0 4px}
+  .pd-price small{font-size:12px;color:var(--muted);font-weight:700}
+  .pd-desc{font-size:13.5px;color:#544a58;margin:10px 0 16px;line-height:1.9;font-weight:300}
+  .opt-label{font-size:12px;font-weight:800;color:#4d4252;display:flex;justify-content:space-between;margin-bottom:8px}
+  .opt-label span{color:var(--muted);font-weight:400}
+  .color-pick{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+  .color-pick button{width:34px;height:34px;border-radius:50%;border:2px solid transparent;box-shadow:0 0 0 1px var(--line) inset;position:relative}
+  .color-pick button.on{border-color:var(--plum)}
+  .color-pick button.on::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid var(--lilac)}
+  .size-pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .size-pick button{min-width:46px;padding:9px 0;border:1px solid var(--line);border-radius:10px;background:var(--paper);font-size:13px;font-weight:800;color:#4d4252;transition:.15s}
+  .size-pick button:hover{border-color:var(--lilac)}
+  .size-pick button.on{background:var(--plum);border-color:var(--plum);color:#FBF3FB}
+  .pd-add{width:100%;padding:15px;font-size:15px}
+  .pd-meta{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:11.5px;color:var(--muted)}
+  @media(min-width:900px){
+    .sheet{align-items:center;padding:26px}
+    .sheet-card{border-radius:20px;max-height:88vh}
+    .pd{grid-template-columns:1fr 1fr}
+    .pd .art{aspect-ratio:auto;height:100%;min-height:520px}
+    .pd-info{padding:34px 30px}
+    .pd-info h2{font-size:32px}
+  }
+
+  /* cart drawer */
+  .overlay{position:fixed;inset:0;background:rgba(43,35,48,.45);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+  .overlay.on{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;bottom:0;inset-inline-end:0;width:min(430px,100%);background:var(--bg);z-index:70;display:flex;flex-direction:column;transform:translateX(-104%);transition:transform .28s ease;box-shadow:20px 0 60px -40px rgba(43,35,48,.8)}
+  .drawer.on{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;border-bottom:1px solid var(--line);background:var(--paper)}
+  .drawer-head h2{font-family:var(--display);font-weight:700;font-size:21px}
+  .drawer-body{flex:1;overflow:auto;padding:14px 16px}
+  .ci{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .ci-art{width:66px;height:82px;border-radius:11px;flex:0 0 auto;overflow:hidden;position:relative}
+  .ci-art svg{width:100%;height:100%}
+  .ci-main{flex:1;min-width:0}
+  .ci-main h4{margin:0;font-size:13.5px;font-weight:700}
+  .ci-main .meta{font-size:11px;color:var(--muted);margin-top:2px}
+  .ci-row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+  .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--paper);overflow:hidden}
+  .qty button{width:28px;height:28px;font-size:15px;font-weight:800;color:#4d4252;display:grid;place-items:center}
+  .qty button:hover{background:#F5EDF6}
+  .qty span{min-width:26px;text-align:center;font-size:12.5px;font-weight:800}
+  .ci-price{font-size:13px;font-weight:800;color:var(--plum)}
+  .ci-del{font-size:11px;color:#9C8CA0;text-decoration:underline;margin-top:6px}
+  .empty{padding:40px 10px;text-align:center;color:var(--muted);font-size:13.5px}
+  .empty b{display:block;font-family:var(--display);font-size:19px;color:var(--ink);margin-bottom:6px}
+  .drawer-foot{border-top:1px solid var(--line);background:var(--paper);padding:14px 16px 16px}
+  .sum-row{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;color:#544a58}
+  .sum-row.total{font-size:16px;font-weight:800;color:var(--ink);margin:6px 0 4px}
+  .ship-note{font-size:11px;color:var(--muted);margin-bottom:12px;line-height:1.7}
+  .co-fields{display:grid;gap:8px;margin-bottom:10px}
+  .co-fields input{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:12px;font-family:var(--body);font-size:13.5px;background:var(--bg);color:var(--ink)}
+  .co-fields input:focus{outline:2px solid rgba(74,35,80,.28);outline-offset:1px;background:#fff}
+  .co-btn{width:100%;padding:14px;font-size:14.5px}
+  .co-hint{font-size:10.5px;color:var(--muted);text-align:center;margin-top:8px}
+  .co-out-head{font-size:12.5px;font-weight:800;color:var(--plum);margin-bottom:8px;line-height:1.6}
+  #coMsg{width:100%;min-height:196px;border:1px solid var(--line);border-radius:12px;padding:11px 12px;font-family:var(--body);font-size:12.5px;line-height:1.95;background:var(--bg);color:var(--ink);resize:vertical;direction:rtl;margin-bottom:9px}
+  #coOut .ci-del{display:block;margin:10px auto 0}
+
+  /* toast */
+  .toast{position:fixed;inset-inline:0;bottom:18px;margin:0 auto;z-index:80;width:max-content;max-width:88vw;background:var(--plum);color:#FBF3FB;border-radius:999px;padding:11px 18px;font-size:13px;font-weight:700;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;box-shadow:var(--shadow)}
+  .toast.on{opacity:1;transform:none}
+
+</style>
+</head>
+<body>
+
+<div class="demo-bar" role="note">صفحة تجريبية: المتجر والمنتجات والأسعار كلها خيالية، ومفيش متجر حقيقي هنا.</div>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">SAM</span>
+      <span>
+        <span class="brand-name">سام حجاب</span>
+        <span class="brand-sub">SAM HIJAB</span>
+      </span>
+    </a>
+    <nav class="nav">
+      <a href="#shop">المتجر</a>
+      <a href="#about">عن البراند</a>
+      <a href="#sizes">المقاسات</a>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="افتحي السلة">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 8h12l-1.2 11a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
+      السلة
+      <span class="cart-count" id="cartCount">٠</span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap hero-in">
+      <div>
+        <span class="kicker">كوليكشن شتاء ٢٠٢٦</span>
+        <h1>محتشمة، <em>وبراح</em><br>في كل خطوة</h1>
+        <p class="lead">عبايات وفساتين وأطقم وإسدالات، بقصّات واسعة وخامات دافية، وألوان تختاريها قبل ما تحطي القطعة في السلة.</p>
+        <div class="hero-cta">
+          <a class="btn solid" href="#shop">اتفرجي على الكوليكشن</a>
+          <a class="btn line" href="#sizes">دليل المقاسات</a>
+        </div>
+        <div class="mini-facts">
+          <span class="mini"><b>١٠</b> قطع في الكوليكشن</span>
+          <span class="mini"><b>مقاسات</b> من S لـ XL</span>
+          <span class="mini"><b>ألوان</b> لكل قطعة</span>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="hero-pat" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <pattern id="dots" width="46" height="46" patternUnits="userSpaceOnUse">
+              <g fill="none" stroke="#F6EDF6" stroke-width="1" opacity=".16">
+                <circle cx="23" cy="23" r="9"/>
+                <path d="M0 23h8M38 23h8M23 0v8M23 38v8"/>
+              </g>
+            </pattern>
+          </defs>
+          <rect width="400" height="300" fill="url(#dots)"/>
+        </svg>
+        <div class="hero-mono">
+          <span class="mono">سام حجاب</span>
+          <span class="mono-en">SAM HIJAB</span>
+        </div>
+        <div class="hero-tag"><b>قطعة الشهر</b>عباية Shokran — جبردين بفيونكة قدام</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>الكوليكشن</h2>
+        <span class="count" id="shopCount"></span>
+      </div>
+      <div class="chips" id="chips" role="tablist" aria-label="أقسام المتجر"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap about-in">
+      <div>
+        <h2>عن البراند</h2>
+        <p>سام حجاب براند ملابس محتشمة: عبايات وفساتين وأطقم وإسدالات وطرح، وكل قطعة ليها اسم بالإنجليزي زي ما بتنزل في الفيديوهات.</p>
+        <p>الصفحة دي تجريبية، معمولة عشان تشوفي شكل المتجر: تختاري لون ومقاس، تحطي في السلة، والطلب بيتجمّع قدامك كنص جاهز. مفيش دفع ولا شحن ولا متجر حقيقي ورا الصفحة.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>١٠</b><span>قطع في الكوليكشن</span></div>
+        <div class="stat"><b>S–XL</b><span>مقاسات متاحة</span></div>
+        <div class="stat"><b>٦</b><span>أقسام في المتجر</span></div>
+        <div class="stat"><b>٣</b><span>خطوات للطلب</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sizes">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>دليل المقاسات</h2>
+        <span class="count">بالسنتيمتر</span>
+      </div>
+      <div class="table-scroll">
+        <table class="size-table">
+          <thead>
+            <tr><th>المقاس</th><th>الصدر</th><th>الوسط</th><th>طول العباية</th><th>طول الفستان</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>S</td><td>٨٦–٩٠</td><td>٦٨–٧٢</td><td>١٤٠</td><td>١٣٥</td></tr>
+            <tr><td>M</td><td>٩٠–٩٦</td><td>٧٢–٧٨</td><td>١٤٢</td><td>١٣٨</td></tr>
+            <tr><td>L</td><td>٩٦–١٠٢</td><td>٧٨–٨٤</td><td>١٤٤</td><td>١٤٠</td></tr>
+            <tr><td>XL</td><td>١٠٢–١١٠</td><td>٨٤–٩٢</td><td>١٤٦</td><td>١٤٢</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="demo">صفحة تجريبية لبراند ملابس — الاسم والأسعار والمقاسات كلها أمثلة للعرض، ومفيش متجر حقيقي هنا.</p>
+    <span class="handle">@samhijab</span>
+  </div>
+</footer>
+
+<div class="sheet" id="pModal" role="dialog" aria-modal="true" aria-label="تفاصيل القطعة">
+  <div class="sheet-card">
+    <button class="x-btn" id="pClose" aria-label="اقفلي">✕</button>
+    <div class="pd" id="pdBody"></div>
+  </div>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="سلة المشتريات">
+  <div class="drawer-head">
+    <h2>السلة</h2>
+    <button class="x-btn" id="cartClose" aria-label="اقفلي" style="position:static">✕</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot">
+    <div class="sum-row total"><span>إجمالي الطلب</span><span id="sumTotal">٠ جنيه</span></div>
+    <p class="ship-note">الصفحة تجريبية: مفيش دفع ولا شحن حقيقي، والطلب بيتجمّع كنص بس.</p>
+    <div class="co-fields" id="coForm">
+      <input id="coName" placeholder="الاسم بالكامل" autocomplete="name">
+      <input id="coPhone" placeholder="رقم الموبايل" inputmode="tel" autocomplete="tel">
+      <input id="coCity" placeholder="المحافظة والعنوان" autocomplete="address-level1">
+    </div>
+    <button class="btn solid co-btn" id="checkout">جهّزي الطلب</button>
+    <div id="coOut" hidden>
+      <div class="co-out-head">الطلب جاهز — انسخيه وابعتيها للبراند</div>
+      <textarea id="coMsg" readonly aria-label="نص الطلب"></textarea>
+      <button class="btn solid co-btn" id="coCopy">انسخي الطلب</button>
+      <button class="ci-del" id="coBack" type="button">تعديل الطلب</button>
+    </div>
+  </div>
+</aside>
+
+<div class="toast" id="toast"></div>
+<script>
+const NF = new Intl.NumberFormat('ar-EG');
+const money = n => NF.format(n) + ' جنيه';
+
+const SIL = {
+  abaya:'M60 16c-8 0-14 4-16 10l-9 26c-1 4 4 6 6 2l4-10v100c0 4 3 6 6 6h18c3 0 6-2 6-6V44l4 10c2 4 7 2 6-2l-9-26c-2-6-8-10-16-10z',
+  dress:'M60 14c-7 0-12 4-13 9l-3 18 5 1 2-8 2 12-10 66c-1 5 2 8 7 8h18c5 0 8-3 7-8l-10-66 2-12 2 8 5-1-3-18c-1-5-6-9-13-9z',
+  set:'M46 18h28l6 14-3 26H43l-3-26zM40 66h40l8 70H32z',
+  jacket:'M42 18h36l9 15-5 42-3-1 3-30-12 4v70H66V48H54v70H48V48l-12-4 3 30-3 1-5-42z',
+  shirt:'M46 16h28l8 12-4 30h-4l1-22H64v82H56V36H46l1 22h-4l-4-30z',
+  isdal:'M60 14c-10 0-17 5-20 12l-14 30 6 3 8-16v99c0 5 4 8 9 8h22c5 0 9-3 9-8V43l8 16 6-3-14-30c-3-7-10-12-20-12z',
+  hijab:'M60 16c-14 0-24 10-24 24 0 16 6 26 6 40 0 10-6 18-6 26h48c0-8-6-16-6-26 0-14 6-24 6-40 0-14-10-24-24-24z'
+};
+
+const ART = {
+  a1:{bg:'linear-gradient(160deg,#6B2F45,#3C1A28)',fg:'#F4E4EA'},
+  a2:{bg:'linear-gradient(160deg,#C9B49B,#9C8468)',fg:'#4A3B2E'},
+  a3:{bg:'linear-gradient(160deg,#3C4A63,#222C3C)',fg:'#E9E3D8'},
+  a4:{bg:'linear-gradient(160deg,#6E4F78,#3E2A45)',fg:'#F2E6F0'},
+  a5:{bg:'linear-gradient(160deg,#5A5A60,#2E2E33)',fg:'#EDE6DC'},
+  a6:{bg:'linear-gradient(160deg,#4C5744,#2A3226)',fg:'#EAE4D6'},
+  a7:{bg:'linear-gradient(160deg,#5C7B9C,#31465C)',fg:'#E8EEF3'},
+  a8:{bg:'linear-gradient(160deg,#EFE7DD,#CFC2B2)',fg:'#5A4750'},
+  a9:{bg:'linear-gradient(160deg,#7A4A5C,#42252F)',fg:'#F3E4E4'},
+  a10:{bg:'linear-gradient(160deg,#4A2350,#2A122E)',fg:'#F2E6F0'}
+};
+
+const C = {
+  burgundy:{n:'نبيتي',c:'#7B2A3A'}, black:{n:'أسود',c:'#1E1A1F'}, navy:{n:'كحلي',c:'#2C3A57'},
+  beige:{n:'بيج',c:'#C8B49A'}, grey:{n:'رمادي',c:'#6E6B72'}, olive:{n:'زيتي',c:'#4A5540'},
+  plum:{n:'بنفسجي',c:'#6B4A75'}, cream:{n:'أوف وايت',c:'#EFE9E2'}, denim:{n:'أزرق دنيم',c:'#5A7A9B'},
+  rose:{n:'وردي',c:'#C0838F'}, sage:{n:'أخضر فاتح',c:'#8FA07E'}, sky:{n:'أزرق فاتح',c:'#A8BCCB'}
+};
+
+const PRODUCTS = [
+  {id:'p1', en:'SHOKRAN ABAYA', name:'عباية Shokran', fabric:'جبردين — فيونكة قدام وأكمام واسعة', price:1450, cat:'abayas', art:'a1', sil:'abaya', badge:'الأكثر طلباً',
+   sizes:['S','M','L','XL'], colors:[C.burgundy,C.black,C.navy],
+   desc:'عباية جبردين انسيابية بفيونكة أمامية وكسرة خلفية، أكمامها واسعة ومريحة. تنفع للشغل والجامعة والخروجات.'},
+  {id:'p2', en:'UMI DRESS', name:'فستان UMI', fabric:'خامة شتوية دافية — ياقة عالية', price:1690, cat:'dresses', art:'a3', sil:'dress', badge:'جديد',
+   sizes:['S','M','L','XL'], colors:[C.beige,C.burgundy,C.black],
+   desc:'فستان طويل وواسع بياقة عالية وكاروهات هادية، القصّة بتدي ستر وراحة في نفس الوقت.'},
+  {id:'p3', en:'ROAM DRESS', name:'فستان ROAM', fabric:'ميلتون ناعم', price:1420, cat:'dresses', art:'a5', sil:'dress',
+   sizes:['S','M','L','XL'], colors:[C.navy,C.grey,C.olive],
+   desc:'فستان ميلتون واسع بتفاصيل بسيطة، خفيف على الجسم ومريح في الحركة طول اليوم.'},
+  {id:'p4', en:'ACCORD SET', name:'طقم Accord', fabric:'بلوزة بشال + سكيرت واسعة', price:1780, cat:'sets', art:'a4', sil:'set', badge:'جديد',
+   sizes:['S','M','L','XL'], colors:[C.beige,C.plum,C.sage],
+   desc:'طقم من قطعتين: بلوزة بشال بينسدل على الكتفين، وسكيرت واسعة بتتحرك معاكي. خامة ناعمة ودافية.'},
+  {id:'p5', en:'CORE SET', name:'طقم Core', fabric:'سكيرت كلوش + شيرت ميلتون', price:1690, cat:'sets', art:'a9', sil:'set',
+   sizes:['S','M','L','XL'], colors:[C.grey,C.navy,C.burgundy],
+   desc:'طقم عملي من قطعتين، السكيرت كلوش واسع والشيرت طويل. القطعتين ينفعوا لوحدهم مع حاجات تانية.'},
+  {id:'p6', en:'STRIDE SET', name:'طقم Stride', fabric:'بلوزة طويلة + بنطلون واسع', price:1590, cat:'sets', art:'a6', sil:'set',
+   sizes:['S','M','L','XL'], colors:[C.black,C.olive,C.beige],
+   desc:'بلوزة طويلة مع بنطلون واسع من نفس القماش، قصّة فضفاضة بتديكي براح في كل خطوة.'},
+  {id:'p7', en:'RIVET DENIM JACKET', name:'جاكت Rivet', fabric:'دنيم — قصّة أوفرسايز', price:1150, cat:'jackets', art:'a7', sil:'jacket',
+   sizes:['S','M','L'], colors:[C.denim,C.black,C.navy],
+   desc:'جاكت دنيم واسع ينفع فوق أي لوك محتشم، تفاصيله بسيطة ودرجات اللون بتكمّل أي لبس.'},
+  {id:'p8', en:'ERI LONG SHIRT', name:'قميص Eri', fabric:'قطن — قصّة طويلة', price:890, cat:'shirts', art:'a8', sil:'shirt',
+   sizes:['S','M','L','XL'], colors:[C.cream,C.sky,C.beige],
+   desc:'قميص طويل بسيط ينفع يتنسّق بأكتر من طريقة، خفيف ومريح ليوم طويل.'},
+  {id:'p9', en:'EDNAA ISDAL', name:'إسدال Ednaa', fabric:'شيفون ثلاث طبقات', price:980, cat:'isdals', art:'a10', sil:'isdal',
+   sizes:['S','M','L','XL'], colors:[C.black,C.plum,C.navy],
+   desc:'إسدال واسع بثلاث طبقات، خفيف على الكتفين وبيسدل من غير ما يتقل.'},
+  {id:'p10', en:'SAM HIJAB', name:'طرح سام', fabric:'شيفون مطفي', price:250, cat:'hijabs', art:'a2', sil:'hijab',
+   sizes:['مقاس واحد'], colors:[C.cream,C.black,C.rose,C.plum,C.navy,C.olive,C.burgundy,C.beige],
+   desc:'طرح شيفون مطفي بعدد ألوان، بيتلف بسهولة ومش بيزحلق.'}
+];
+
+const CATS = [['all','الكل'],['abayas','عبايات'],['dresses','فساتين'],['sets','أطقم'],['jackets','جواكت'],['shirts','بلوزات'],['isdals','إسدالات'],['hijabs','طرح']];
+
+const silSvg = (p, size) => `<svg class="sil" viewBox="0 0 120 160" aria-hidden="true" style="width:${size||72}%;height:${size||72}%">
+  <path d="${SIL[p.sil]}" fill="${ART[p.art].fg}" opacity=".93"/></svg>`;
+
+const $ = s => document.querySelector(s);
+let cart = [];
+let filter = 'all';
+
+try { cart = JSON.parse(localStorage.getItem('samhijab_cart_v1') || '[]'); } catch(e){ cart = []; }
+const save = () => { try { localStorage.setItem('samhijab_cart_v1', JSON.stringify(cart)); } catch(e){} };
+
+function renderChips(){
+  $('#chips').innerHTML = CATS.map(([k,l]) =>
+    `<button class="chip${k===filter?' on':''}" data-cat="${k}" role="tab" aria-selected="${k===filter}">${l}</button>`).join('');
+}
+
+function renderGrid(){
+  const list = PRODUCTS.filter(p => filter==='all' || p.cat===filter);
+  $('#shopCount').textContent = NF.format(list.length) + ' قطع';
+  $('#grid').innerHTML = list.map(p => `
+    <button class="card" data-id="${p.id}" aria-label="${p.name}">
+      <div class="art" style="background:${ART[p.art].bg}">
+        ${p.badge ? `<span class="badge">${p.badge}</span>` : ''}
+        ${silSvg(p)}
+        <span class="dots">${p.colors.slice(0,4).map(c=>`<i style="background:${c.c}"></i>`).join('')}</span>
+        <span class="quick">شوفي القطعة</span>
+      </div>
+      <div class="card-body">
+        <span class="en">${p.en}</span>
+        <h3>${p.name}</h3>
+        <span class="fabric">${p.fabric}</span>
+        <div class="price-row">
+          <span class="price">${NF.format(p.price)}<small>جنيه</small></span>
+          <span class="sizes-mini">${p.sizes.join(' · ')}</span>
+        </div>
+      </div>
+    </button>`).join('');
+}
+
+let current = null, currentSize = null, currentColor = null;
+
+function openProduct(id){
+  const p = PRODUCTS.find(x => x.id===id);
+  if (!p) return;
+  current = p; currentSize = null; currentColor = p.colors[0];
+  $('#pdBody').innerHTML = `
+    <div class="art" style="background:${ART[p.art].bg}">${p.badge?`<span class="badge">${p.badge}</span>`:''}${silSvg(p,64)}</div>
+    <div class="pd-info">
+      <span class="en">${p.en}</span>
+      <h2>${p.name}</h2>
+      <span class="fabric">${p.fabric}</span>
+      <div class="pd-price">${NF.format(p.price)}<small> جنيه</small></div>
+      <p class="pd-desc">${p.desc}</p>
+      <div class="opt-label">اللون <span id="colorName">${currentColor.n}</span></div>
+      <div class="color-pick" id="colorPick">${p.colors.map((c,i)=>`<button data-i="${i}" aria-label="${c.n}" class="${i===0?'on':''}" style="background:${c.c}"></button>`).join('')}</div>
+      <div class="opt-label">المقاس <span>${p.sizes.join(' · ')}</span></div>
+      <div class="size-pick" id="sizePick">${p.sizes.map(s=>`<button data-size="${s}">${s}</button>`).join('')}</div>
+      <button class="btn solid pd-add" id="pdAdd">أضيفي للسلة</button>
+      <div class="pd-meta"><span>الصورة رسم توضيحي للقصّة، مش صورة المنتج الحقيقي.</span></div>
+    </div>`;
+  $('#pModal').classList.add('open');
+  document.body.classList.add('locked');
+  $('#colorPick').addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    currentColor = p.colors[+b.dataset.i];
+    $('#colorName').textContent = currentColor.n;
+    [...$('#colorPick').children].forEach(x => x.classList.toggle('on', x===b));
+  });
+  $('#sizePick').addEventListener('click', e => {
+    const b = e.target.closest('button[data-size]'); if (!b) return;
+    currentSize = b.dataset.size;
+    [...$('#sizePick').children].forEach(x => x.classList.toggle('on', x===b));
+  });
+  $('#pdAdd').addEventListener('click', () => {
+    if (!currentSize) return toast('اختاري المقاس الأول');
+    addToCart(p.id, currentColor.n, currentSize);
+    closeProduct();
+    openCart();
+  });
+}
+
+function closeProduct(){
+  $('#pModal').classList.remove('open');
+  if (!$('#cartDrawer').classList.contains('on')) document.body.classList.remove('locked');
+}
+
+const lineKey = (id, color, size) => id + '|' + color + '|' + size;
+
+function addToCart(id, color, size){
+  const k = lineKey(id, color, size);
+  const line = cart.find(l => lineKey(l.id,l.color,l.size) === k);
+  if (line) line.qty++; else cart.push({id, color, size, qty:1});
+  save(); renderCart(); toast('اتضافت للسلة');
+}
+function setQty(id, color, size, d){
+  const k = lineKey(id, color, size);
+  const line = cart.find(l => lineKey(l.id,l.color,l.size) === k); if (!line) return;
+  line.qty += d;
+  if (line.qty <= 0) cart = cart.filter(l => l !== line);
+  save(); renderCart();
+}
+function removeLine(id, color, size){
+  const k = lineKey(id, color, size);
+  cart = cart.filter(l => lineKey(l.id,l.color,l.size) !== k);
+  save(); renderCart(); toast('اتشالت من السلة');
+}
+const cartTotal = () => cart.reduce((t,l) => { const p = PRODUCTS.find(x=>x.id===l.id); return t + (p ? p.price*l.qty : 0); }, 0);
+const cartCount = () => cart.reduce((n,l)=>n+l.qty, 0);
+
+function renderCart(){
+  const n = cartCount();
+  $('#cartCount').textContent = NF.format(n);
+  $('#cartCount').style.display = n ? 'grid' : 'none';
+  const body = $('#cartBody');
+  if (!cart.length){
+    body.innerHTML = `<div class="empty"><b>السلة فاضية</b>اختاري قطعة من الكوليكشن وابدئي الطلب.</div>`;
+  } else {
+    body.innerHTML = cart.map(l => {
+      const p = PRODUCTS.find(x=>x.id===l.id); if (!p) return '';
+      return `<div class="ci">
+        <div class="ci-art" style="background:${ART[p.art].bg}">${silSvg(p,86)}</div>
+        <div class="ci-main">
+          <h4>${p.en}</h4>
+          <div class="meta">${p.name} · لون ${l.color} · مقاس ${l.size}</div>
+          <div class="ci-row">
+            <div class="qty">
+              <button data-act="minus" data-id="${p.id}" data-color="${l.color}" data-size="${l.size}" aria-label="أقل">−</button>
+              <span>${NF.format(l.qty)}</span>
+              <button data-act="plus" data-id="${p.id}" data-color="${l.color}" data-size="${l.size}" aria-label="أكتر">+</button>
+            </div>
+            <span class="ci-price">${money(p.price*l.qty)}</span>
+          </div>
+          <button class="ci-del" data-act="del" data-id="${p.id}" data-color="${l.color}" data-size="${l.size}">شيلها</button>
+        </div>
+      </div>`;
+    }).join('');
+  }
+  $('#sumTotal').textContent = money(cartTotal());
+  const out = $('#coOut');
+  if (out && !out.hidden){
+    out.hidden = true;
+    $('#coForm').hidden = false;
+    $('#checkout').hidden = false;
+  }
+}
+$('#cartBody').addEventListener('click', e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const {act, id, color, size} = b.dataset;
+  if (act==='plus') setQty(id,color,size,1);
+  if (act==='minus') setQty(id,color,size,-1);
+  if (act==='del') removeLine(id,color,size);
+});
+
+function openCart(){
+  $('#cartDrawer').classList.add('on');
+  $('#overlay').classList.add('on');
+  document.body.classList.add('locked');
+}
+function closeCart(){
+  $('#cartDrawer').classList.remove('on');
+  $('#overlay').classList.remove('on');
+  if (!$('#pModal').classList.contains('open')) document.body.classList.remove('locked');
+}
+
+function checkout(){
+  if (!cart.length) return toast('السلة فاضية');
+  const name = $('#coName').value.trim();
+  const phone = $('#coPhone').value.trim();
+  const city = $('#coCity').value.trim();
+  if (!name || !phone || !city) return toast('كمّلي الاسم والموبايل والعنوان');
+  if (phone.replace(/\D/g,'').length < 10) return toast('رقم الموبايل مش كامل');
+
+  const lines = cart.map((l,i) => {
+    const p = PRODUCTS.find(x=>x.id===l.id);
+    return `${NF.format(i+1)}) ${p.en} · لون ${l.color} · مقاس ${l.size} · عدد ${NF.format(l.qty)} · ${money(p.price*l.qty)}`;
+  }).join('\n');
+
+  $('#coMsg').value = 'السلام عليكم، عايزة أطلب من سام حجاب:\n\n' + lines +
+    `\n\nإجمالي الطلب: ${money(cartTotal())}` +
+    `\n\nالاسم: ${name}\nالموبايل: ${phone}\nالمحافظة والعنوان: ${city}`;
+
+  $('#coForm').hidden = true;
+  $('#checkout').hidden = true;
+  $('#coOut').hidden = false;
+  $('#coMsg').scrollTop = 0;
+  toast('الطلب اتجهّز');
+}
+
+function copyOrder(){
+  const t = $('#coMsg');
+  let ok = false;
+  try {
+    t.focus(); t.select(); t.setSelectionRange(0, t.value.length);
+    ok = document.execCommand('copy');
+  } catch(e){ ok = false; }
+  if (ok) return toast('اتنسخ الطلب');
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t.value)
+      .then(() => toast('اتنسخ الطلب'))
+      .catch(() => toast('اضغطي مطوّل على النص وانسخيه'));
+    return;
+  }
+  toast('اضغطي مطوّل على النص وانسخيه');
+}
+
+function editOrder(){
+  $('#coOut').hidden = true;
+  $('#coForm').hidden = false;
+  $('#checkout').hidden = false;
+}
+
+let toastT;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg; t.classList.add('on');
+  clearTimeout(toastT); toastT = setTimeout(()=>t.classList.remove('on'), 2200);
+}
+
+renderChips(); renderGrid(); renderCart();
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-cat]'); if (!b) return;
+  filter = b.dataset.cat; renderChips(); renderGrid();
+});
+$('#grid').addEventListener('click', e => {
+  const c = e.target.closest('[data-id]'); if (c) openProduct(c.dataset.id);
+});
+$('#cartBtn').addEventListener('click', openCart);
+$('#cartClose').addEventListener('click', closeCart);
+$('#overlay').addEventListener('click', () => { closeCart(); closeProduct(); });
+$('#pClose').addEventListener('click', closeProduct);
+$('#checkout').addEventListener('click', checkout);
+$('#coCopy').addEventListener('click', copyOrder);
+$('#coBack').addEventListener('click', editOrder);
+document.addEventListener('keydown', e => { if (e.key === 'Escape'){ closeCart(); closeProduct(); } });
+
+</script>
+</body>
+</html>
